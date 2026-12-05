@@ -1,6 +1,8 @@
 import { resume } from '@/content/resume';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
+import { Work } from '@/components/sections/Work';
+import { SideProjects } from '@/components/sections/SideProjects';
 import { Experience } from '@/components/sections/Experience';
 import { Skills } from '@/components/sections/Skills';
 import { Education } from '@/components/sections/Education';
@@ -8,8 +10,10 @@ import { Contact } from '@/components/sections/Contact';
 
 const nav = [
   { id: 'about', label: 'About' },
+  { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -22,8 +26,10 @@ export default function Home() {
       </div>
       <main className='mt-20 space-y-24 lg:mt-0 lg:w-[58%] lg:space-y-32 lg:py-24'>
         <About />
+        <Work />
         <Experience />
         <Skills />
+        <SideProjects />
         <Education />
         <Contact />
         <footer className='border-t border-line pt-8 text-sm text-muted'>

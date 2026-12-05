@@ -25,7 +25,7 @@ export function SectionNav({ items }: { items: NavItem[] }) {
 
   return (
     <nav aria-label='Sections' className='hidden lg:block'>
-      <ul className='space-y-3'>
+      <ul className='space-y-1'>
         {items.map(({ id, label }) => {
           const isActive = id === active;
           return (

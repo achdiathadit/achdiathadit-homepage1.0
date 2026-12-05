@@ -10,6 +10,8 @@ All content lives in [`src/content/resume.ts`](src/content/resume.ts). Strings s
 grep -rn "\[TODO\]" src
 ```
 
+Case studies (`/work/[slug]`) and side projects live in [`src/content/work.ts`](src/content/work.ts). Adding an entry to `caseStudies` creates a new page at build time.
+
 To show the **Download CV** button, put the PDF in `public/` and set `cvUrl` (e.g. `'/cv.pdf'`).
 
 ## Development
