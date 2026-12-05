@@ -11,7 +11,7 @@ export function SideProjects() {
       <ul className='grid gap-8 sm:grid-cols-2'>
         {sideProjects.map((p) => (
           <li key={p.title}>
-            <div className='overflow-hidden rounded-md border border-line bg-white'>
+            <div className='overflow-hidden rounded-md border border-line bg-surface'>
               <Image
                 src={p.image}
                 alt={`Screenshot of ${p.title}`}

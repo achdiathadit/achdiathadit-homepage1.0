@@ -9,7 +9,7 @@ export function Text({ children }: { children: string }) {
     return (
       <span
         title='Placeholder — edit src/content/resume.ts'
-        className='rounded-sm bg-amber-50 px-1 text-amber-800 outline-1 outline-amber-400 outline-dashed'
+        className='rounded-sm bg-amber-50 px-1 text-amber-800 outline-1 outline-amber-400 outline-dashed dark:bg-amber-950 dark:text-amber-200'
       >
         {children}
       </span>

@@ -83,7 +83,7 @@ export default async function CaseStudyPage({ params }: Props) {
                   href={l.href}
                   target='_blank'
                   rel='noreferrer'
-                  className='inline-block rounded-md border border-line bg-white px-4 py-2 text-sm font-medium transition hover:border-ink'
+                  className='inline-block rounded-md border border-line bg-surface px-4 py-2 text-sm font-medium transition hover:border-ink'
                 >
                   {l.label} ↗
                 </a>
@@ -116,7 +116,7 @@ export default async function CaseStudyPage({ params }: Props) {
         }`}
       >
         {study.metrics.map((m) => (
-          <div key={m.label} className='bg-white p-5'>
+          <div key={m.label} className='bg-surface p-5'>
             <dt className='sr-only'>{m.label}</dt>
             <dd className='text-2xl font-semibold tracking-tight whitespace-nowrap text-accent'>{m.value}</dd>
             <dd className='mt-1 text-sm leading-snug text-muted'>{m.label}</dd>
@@ -156,7 +156,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </div>
 
       {study.note && (
-        <p className='mt-12 rounded-md border border-line bg-white px-4 py-3 text-sm text-muted'>{study.note}</p>
+        <p className='mt-12 rounded-md border border-line bg-surface px-4 py-3 text-sm text-muted'>{study.note}</p>
       )}
 
       <footer className='mt-20 flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-end sm:justify-between'>
