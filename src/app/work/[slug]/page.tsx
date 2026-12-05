@@ -75,6 +75,23 @@ export default async function CaseStudyPage({ params }: Props) {
         <h1 className='mt-4 text-4xl font-semibold tracking-tight sm:text-5xl'>{study.title}</h1>
         <p className='mt-5 max-w-2xl text-xl leading-relaxed text-muted'>{study.summary}</p>
 
+        {study.links && (
+          <ul className='mt-8 flex flex-wrap gap-3'>
+            {study.links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  target='_blank'
+                  rel='noreferrer'
+                  className='inline-block rounded-md border border-line bg-white px-4 py-2 text-sm font-medium transition hover:border-ink'
+                >
+                  {l.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
         <dl className='mt-10 grid gap-6 text-sm sm:grid-cols-3'>
           <div>
             <dt className={label}>Company</dt>

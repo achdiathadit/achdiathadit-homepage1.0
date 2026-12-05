@@ -31,6 +31,7 @@ export function Work() {
                   <p className='mt-3 text-sm text-muted'>
                     {c.company}
                     {c.client && ` for ${c.client}`}
+                    {c.links && ` · Live on ${c.links.map((l) => l.label).join(' & ')}`}
                   </p>
                 </div>
                 <div className='border-t border-line pt-4 sm:w-36 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6'>

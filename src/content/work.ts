@@ -4,7 +4,7 @@
  * invented. Copy supports **bold** for key figures (see components/Text.tsx).
  */
 
-import type { Metric } from './resume';
+import type { Link, Metric } from './resume';
 
 export type CaseStudy = {
   slug: string;
@@ -24,6 +24,8 @@ export type CaseStudy = {
   approach: string[];
   impact: string[];
   stack: string[];
+  /** Public links, e.g. app store pages, shown under the page title. */
+  links?: Link[];
   /** Shown at the bottom of the page, e.g. a confidentiality note. */
   note?: string;
 };
@@ -54,7 +56,7 @@ export const caseStudies: CaseStudy[] = [
       { value: '55 / 57', label: 'NPS / NES from users' },
     ],
     context:
-      'Astra Property Quality is a construction quality management platform. Contractors, site supervisors, and internal stakeholders use it to run the quality side of a construction project: inspections, defect tracking, work permits, and monitoring.',
+      'Astra Property Quality is a construction quality management platform. Contractors, site supervisors, and internal stakeholders use it to run the quality side of a construction project: inspections, defect tracking, work permits, and monitoring. The mobile app is publicly available on Google Play and the App Store.',
     problem:
       'These workflows ran largely outside a shared system. Handling a single inspection took **102.5 minutes** of administrative work, and quality data was hard to follow across the people involved in a project.',
     contribution: [
@@ -64,6 +66,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     approach: [
       'Mapped each operational workflow (inspection, defect tracking, work permits, monitoring) to a product flow, so the app follows how work happens on site.',
+      'Brought the field workflows to **Android and iOS with React Native**: a task inbox from work-permit requests to inspection checklists, work-permit submission and status tracking, and document approval with **digital signatures**.',
       'Built a library of **reusable components and a shared design system**, so new modules stay consistent and are faster to ship.',
       'Kept supervisors and contractors involved through delivery and rollout, not just at hand-off.',
     ],
@@ -73,7 +76,11 @@ export const caseStudies: CaseStudy[] = [
       '**NPS 55** and **NES 57**, showing strong adoption and usability among field users.',
     ],
     stack: ['React', 'TypeScript', 'React Native', 'Redux', 'Material UI', 'Ant Design', 'Tailwind CSS', 'Jenkins', 'Figma'],
-    note: 'Internal product: screens are not shown publicly. Happy to walk through it in an interview.',
+    links: [
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.astrapropertyquality' },
+      { label: 'App Store', href: 'https://apps.apple.com/app/astra-property-quality/id6478941236' },
+    ],
+    note: 'Happy to walk through the product and its architecture in an interview.',
   },
   {
     slug: 'telkomsel-b2b-applications',
