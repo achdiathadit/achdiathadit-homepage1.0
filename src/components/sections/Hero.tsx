@@ -5,7 +5,7 @@ import { Text } from '@/components/Text';
 
 export function Hero({ nav }: { nav: NavItem[] }) {
   return (
-    <header className='reveal flex flex-col gap-10 lg:sticky lg:top-0 lg:h-screen lg:justify-between lg:py-24'>
+    <header className='reveal flex flex-col gap-10 lg:sticky lg:top-0 lg:h-screen lg:justify-between lg:py-20'>
       <div>
         <Image
           src='/images/profpicaltbw.png'
@@ -42,7 +42,7 @@ export function Hero({ nav }: { nav: NavItem[] }) {
           )}
         </div>
 
-        <div className='mt-16 hidden lg:block'>
+        <div className='mt-10 hidden lg:block'>
           <SectionNav items={nav} />
         </div>
       </div>
