@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { resume } from '@/content/resume';
 import { SectionNav, type NavItem } from '@/components/SectionNav';
 import { Text } from '@/components/Text';
@@ -20,7 +21,7 @@ export function Hero({ nav }: { nav: NavItem[] }) {
         <p className='mt-3 text-lg font-medium text-ink'>{resume.role}</p>
         <p className='mt-4 max-w-sm leading-relaxed text-muted'>{resume.tagline}</p>
 
-        <p className='mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm text-muted'>
+        <p className='mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm text-muted'>
           <span className='size-2 rounded-full bg-emerald-500' aria-hidden />
           {resume.availability}
         </p>
@@ -33,13 +34,12 @@ export function Hero({ nav }: { nav: NavItem[] }) {
             Get in touch
           </a>
           {resume.cvUrl && (
-            <a
+            <Link
               href={resume.cvUrl}
-              download
-              className='rounded-md border border-line bg-white px-4 py-2.5 text-sm font-medium transition hover:border-ink'
+              className='rounded-md border border-line bg-surface px-4 py-2.5 text-sm font-medium transition hover:border-ink'
             >
-              Download CV
-            </a>
+              View CV
+            </Link>
           )}
         </div>
 

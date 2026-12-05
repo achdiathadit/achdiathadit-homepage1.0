@@ -12,7 +12,7 @@ export function Work() {
             <li key={c.slug}>
               <Link
                 href={`/work/${c.slug}`}
-                className='group grid gap-6 rounded-lg border border-line bg-white p-6 transition hover:border-ink sm:grid-cols-[1fr_auto]'
+                className='group grid gap-6 rounded-lg border border-line bg-surface p-6 transition hover:border-ink sm:grid-cols-[1fr_auto]'
               >
                 <div>
                   <p className='font-mono text-xs tracking-wide text-muted uppercase'>

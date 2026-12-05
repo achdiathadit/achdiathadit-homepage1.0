@@ -1,15 +1,30 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --color-paper: #fbfbf9;
+  --color-surface: #ffffff;
   --color-ink: #16181d;
   --color-muted: #5d636f;
   --color-line: #e5e4df;
   --color-accent: #2448d8;
   --color-accent-soft: #eef1fd;
+}
+
+/* Dark palette: same tokens, so every utility switches with the .dark class. */
+.dark {
+  --color-paper: #0e1014;
+  --color-surface: #161920;
+  --color-ink: #e9eaee;
+  --color-muted: #9aa1ad;
+  --color-line: #272b34;
+  --color-accent: #8aa4ff;
+  --color-accent-soft: #1b2340;
+  color-scheme: dark;
 }
 
 html {
@@ -20,11 +35,14 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 ::selection {
   background: var(--color-accent);
-  color: white;
+  color: var(--color-paper);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -37,5 +55,37 @@ body {
   from {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+/* Print (the /cv page): always light, no page chrome. */
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+@media print {
+  :root,
+  .dark {
+    --color-paper: #ffffff;
+    --color-surface: #ffffff;
+    --color-ink: #111111;
+    --color-muted: #4b5058;
+    --color-line: #d9d9d9;
+    --color-accent: #1d3fc4;
+    color-scheme: light;
+  }
+
+  body {
+    background: #ffffff;
+    transition: none;
+  }
+
+  .reveal {
+    animation: none;
+  }
+
+  a {
+    text-decoration: none;
   }
 }

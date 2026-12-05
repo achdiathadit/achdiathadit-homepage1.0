@@ -37,8 +37,8 @@ export const resume = {
   availability: 'Open to full-time roles and relocation',
   location: 'Jakarta, Indonesia',
   email: 'achdiat.dev@gmail.com',
-  /** Set to e.g. '/cv.pdf' after placing the file in /public to show a "Download CV" button. */
-  cvUrl: null as string | null,
+  /** Printable CV page generated from this file (see app/cv/page.tsx). Set to null to hide the button. */
+  cvUrl: '/cv' as string | null,
   socials: [
     { label: 'GitHub', href: 'https://github.com/achdiathadit' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/achdiat-hadit/' },
