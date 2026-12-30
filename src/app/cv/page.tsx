@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { resume } from '@/content/resume';
+import { sideProjects } from '@/content/work';
 import { Text } from '@/components/Text';
 import { PrintButton } from '@/components/PrintButton';
 
@@ -99,6 +100,30 @@ export default function CvPage() {
                 </p>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className='mt-6 break-inside-avoid print:mt-4'>
+          <h2 className={heading}>Projects</h2>
+          <div className='mt-3 space-y-5 print:mt-2 print:space-y-3'>
+            {sideProjects.map(
+              (p) =>
+                p.cv && (
+                  <div key={p.title}>
+                    <div className='flex flex-wrap items-baseline justify-between gap-x-4'>
+                      <h3 className='font-semibold'>{p.title}</h3>
+                      <span className='font-mono text-xs text-muted'>{p.cv.year}</span>
+                    </div>
+                    <a href={p.source} className='text-accent'>
+                      {strip(p.source)}
+                    </a>
+                    <Bullets items={p.cv.highlights} />
+                    <p className='mt-1.5 text-xs text-muted'>
+                      <span className='font-medium'>Tech:</span> {p.tags.join(', ')}
+                    </p>
+                  </div>
+                ),
+            )}
           </div>
         </section>
 

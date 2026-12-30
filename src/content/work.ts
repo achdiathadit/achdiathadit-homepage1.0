@@ -37,6 +37,10 @@ export type SideProject = {
   tags: string[];
   source: string;
   live?: string;
+  /** Label for the `live` link; defaults to "Live". */
+  liveLabel?: string;
+  /** Set to list the project on /cv; it also gets the full-width slot on the homepage. */
+  cv?: { year: string; highlights: string[] };
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -152,6 +156,23 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const sideProjects: SideProject[] = [
+  {
+    title: 'Athan + Prayer Times',
+    description:
+      'Free, open-source macOS desktop widget with prayer times and athan reminders for six cities in Greater Jakarta. Works fully offline and collects no data.',
+    image: '/images/projects/athan-prayer-times.jpg',
+    tags: ['Swift', 'SwiftUI', 'AppKit', 'macOS'],
+    source: 'https://github.com/achdiathadit/athan-prayer-times-app',
+    live: 'https://github.com/achdiathadit/athan-prayer-times-app/releases/latest',
+    liveLabel: 'Download',
+    cv: {
+      year: '2026',
+      highlights: [
+        'Built and released a native macOS widget with prayer times, a menu bar countdown, and athan reminders for **six cities in Greater Jakarta**.',
+        'Calculates times on-device, within **1 minute** of the official Kemenag schedule across **10,950 prayer times** in 2026. Works offline and collects no data.',
+      ],
+    },
+  },
   {
     title: '7th Heaven NFT Marketplace',
     description: 'Cross-platform NFT marketplace showcase with listings, detail views, and a responsive UI.',
